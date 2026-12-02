@@ -25,8 +25,7 @@ def cargar_base():
 
 modelo, metadata = cargar_modelo()
 df = cargar_base()
-st.write("Contenido de metadata:", metadata)
-st.write("Claves disponibles:", list(metadata.keys()))
+
 mapa = {int(k): v for k, v in metadata['mapa_riesgo'].items()}
 
 st.caption(metadata['nombre_modelo'])

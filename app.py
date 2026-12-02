@@ -71,10 +71,11 @@ if enviar:
     st.subheader(f'Riesgo actuarial: {riesgo}')
     st.write(f'Cluster asignado: {cluster}')
 
-    api_key = st.secrets.get(
-        'GROQ_API_KEY',
-        os.getenv('GROQ_API_KEY', '')
-    )
+    api_key = st.secrets.get("GROQ_API_KEY")
+
+if not api_key:
+    st.error("Falta configurar GROQ_API_KEY")
+    st.stop()
 
     if api_key:
 

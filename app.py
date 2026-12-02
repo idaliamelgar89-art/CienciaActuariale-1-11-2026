@@ -23,7 +23,7 @@ def cargar_base():
     csv = 'insurance.csv' if os.path.exists('insurance.csv') else 'insurance(2).csv'
     return pd.read_csv(csv)
 
-modelo, metadata = cargar_modelo()
+modelo, metadata = cargar_models()
 df = cargar_base()
 
 mapa = {int(k): v for k, v in metadata['mapa_riesgo'].items()}
